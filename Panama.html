@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>My Caribbean Spot – Panama</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{font-family:'Georgia',serif;background:#c8f0ec;color:#1a2e3b;min-height:100vh;display:flex;flex-direction:column;}
+nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:3px solid #1a3a5c;padding:10px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+.nav-logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0;}
+.logo-svg{width:54px;height:54px;}
+.nav-brand{text-align:center;flex:1;}
+.nav-brand h1{font-size:clamp(18px,3vw,28px);color:#1a3a5c;font-style:italic;font-weight:700;letter-spacing:1px;}
+.nav-brand p{font-size:clamp(10px,1.4vw,13px);color:#c8860a;font-weight:700;letter-spacing:2px;text-transform:uppercase;}
+.hamburger{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:6px;border:none;background:none;flex-shrink:0;}
+.hamburger span{display:block;width:28px;height:3px;background:#1a3a5c;border-radius:2px;}
+.nav-dropdown{display:none;position:absolute;top:100%;right:0;left:0;background:#1a3a5c;z-index:999;flex-direction:column;border-bottom:3px solid #c8860a;}
+.nav-dropdown.open{display:flex;}
+.nav-dropdown a{padding:16px 32px;color:#fff;text-decoration:none;font-size:15px;font-weight:600;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;gap:12px;transition:background 0.2s;}
+.nav-dropdown a:hover{background:#c8860a;}
+.page-title{text-align:center;padding:36px 16px 28px;}
+.page-title h2{font-size:clamp(28px,5vw,48px);color:#c8860a;font-weight:900;letter-spacing:4px;text-transform:uppercase;font-style:italic;}
+.top-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1200px;width:100%;margin:0 auto;padding:0 20px 20px;align-items:stretch;}
+.main-photo{border-radius:4px;overflow:hidden;border:3px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,0.15);}
+.main-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;}
+.text-card{border:2px dashed #c8860a;background:#fdf3e3;border-radius:6px;padding:32px 28px;text-align:center;display:flex;flex-direction:column;justify-content:center;}
+.text-card h3{font-size:clamp(18px,2.2vw,26px);color:#1a3a5c;font-style:italic;font-weight:700;margin-bottom:24px;line-height:1.3;}
+.text-card p{font-size:clamp(12px,1.3vw,14px);color:#2a2a2a;line-height:1.9;text-align:center;}
+.bottom-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;max-width:1200px;width:100%;margin:0 auto;padding:0 20px 40px;}
+.side-photo{width:100%;aspect-ratio:4/3;border-radius:4px;overflow:hidden;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,0.12);}
+.side-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform 0.4s;}
+.side-photo:hover img{transform:scale(1.05);}
+footer{background:#fff;border-top:3px solid #1a3a5c;text-align:center;padding:20px 16px;font-size:15px;font-weight:700;color:#1a3a5c;letter-spacing:1px;margin-top:auto;}
+@media(max-width:768px){
+  .top-row{grid-template-columns:1fr;padding:0 12px 16px;}
+  .main-photo{aspect-ratio:3/4;}
+  .bottom-row{grid-template-columns:1fr 1fr;padding:0 12px 28px;}
+}
+@media(max-width:480px){.bottom-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<header style="position:relative;">
+<nav>
+  <a class="nav-logo" href="index.html" aria-label="Accueil">
+    <svg class="logo-svg" viewBox="0 0 54 54" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <circle cx="27" cy="27" r="25" stroke="#1a3a5c" stroke-width="2.5"/>
+      <ellipse cx="27" cy="15" rx="4.5" ry="8" fill="#2a8a6a" opacity="0.9" transform="rotate(0 27 27)"/>
+      <ellipse cx="27" cy="15" rx="4.5" ry="8" fill="#2a8a6a" opacity="0.9" transform="rotate(72 27 27)"/>
+      <ellipse cx="27" cy="15" rx="4.5" ry="8" fill="#3aaa82" opacity="0.85" transform="rotate(144 27 27)"/>
+      <ellipse cx="27" cy="15" rx="4.5" ry="8" fill="#3aaa82" opacity="0.85" transform="rotate(216 27 27)"/>
+      <ellipse cx="27" cy="15" rx="4.5" ry="8" fill="#2a8a6a" opacity="0.9" transform="rotate(288 27 27)"/>
+      <circle cx="27" cy="27" r="5" fill="#c8860a"/>
+      <text x="27" y="45" text-anchor="middle" font-size="7" font-weight="700" fill="#1a3a5c" font-family="Georgia,serif" letter-spacing="1">M.C.S.</text>
+    </svg>
+  </a>
+  <div class="nav-brand">
+    <h1>My caribbean Spot</h1>
+    <p>Celebrate our culture !</p>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-dropdown" id="navDropdown">
+  <a href="guadeloupe.html">🌺 Guadeloupe</a>
+  <a href="Panama.html">🌿 Panama</a>
+  <a href="#">🦜 Costa Rica</a>
+  <a href="#">✉️ Contact</a>
+</div>
+</header>
+<section class="page-title"><h2>Panama</h2></section>
+<main>
+  <div class="top-row">
+    <div class="main-photo">
+      <img src="Ballet con motivo típico Panama.jpg" alt="Femme en pollera panaméenne" onerror="this.src='https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=85'" loading="lazy"/>
+    </div>
+    <div class="text-card">
+      <h3>La Pollera</h3>
+      <p>La robe traditionnelle des femmes panaméennes est la pollera, une tenue inspirée des vêtements du XVIIe siècle qui comprend un chemisier et une jupe plissés ornés de motifs de fleurs ou d'oiseaux. Cette large jupe demande jusqu'à 11 mètres de tissu pour sa confection. À l'origine, cette tenue était portée par les femmes issues des classes sociales inférieures. Toutefois, la pollera a été adoptée par toutes, et est maintenant portée avec des coiffes et des bijoux luxueux.</p>
+    </div>
+  </div>
+  <div class="bottom-row">
+    <div class="side-photo"><img src="Haytian culture .jpg" alt="Pollera blanche" onerror="this.src='https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600&q=80'" loading="lazy"/></div>
+    <div class="side-photo"><img src="Baile, Panama Pollera.jpg" alt="Femmes en pollera" onerror="this.src='https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80'" loading="lazy"/></div>
+    <div class="side-photo"><img src="A qué no adivinan cual de todas estas tomas es mi favorita .jpg" alt="Détail pollera" onerror="this.src='https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=600&q=80'" loading="lazy"/></div>
+  </div>
+</main>
+<footer>2023 – Copyright – My-caribbean-Spot.fr</footer>
+<script>
+const hamburger=document.getElementById('hamburger');
+const navDropdown=document.getElementById('navDropdown');
+hamburger.addEventListener('click',()=>{const isOpen=navDropdown.classList.toggle('open');hamburger.setAttribute('aria-expanded',isOpen);});
+document.addEventListener('click',(e)=>{if(!hamburger.contains(e.target)&&!navDropdown.contains(e.target)){navDropdown.classList.remove('open');hamburger.setAttribute('aria-expanded',false);}});
+</script>
+</body>
+</html>
